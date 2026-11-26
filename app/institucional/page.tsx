@@ -24,21 +24,21 @@ const valores = [
 export default function Institucional() {
   return (
     <>
-      <PageHero crumbs={[{ href: "/institucional", label: "Institucional" }]} label="Institucional" titulo="Missão, visão e valores do escritório" lead={`${site.anosDeAtuacao[0].toUpperCase() + site.anosDeAtuacao.slice(1)} de atuação, com atendimento próximo e conduzido pessoalmente pelo Dr. ${site.advogado}.`} />
+      <PageHero crumbs={[{ href: "/institucional", label: "Institucional" }]} titulo="Missão, visão e valores do escritório" lead={`${site.anosDeAtuacao[0].toUpperCase() + site.anosDeAtuacao.slice(1)} de atuação, com atendimento próximo e conduzido pessoalmente pelo Dr. ${site.advogado}.`} />
 
       <section className="section">
         <div className="container split reverse">
-          <div style={{ display: "grid", gap: 16 }}>
-            <article className="mv-card" data-reveal>
+          <div style={{ display: "grid", gap: 48 }}>
+            <article className="mv-col">
               <h2 style={{ fontSize: 32 }}>Missão</h2>
               <p className="muted">Prestar serviços jurídicos com ética, qualidade, empenho e excelência, contando com advogados e colaboradores qualificados e {site.anosDeAtuacao} de atuação.</p>
             </article>
-            <article className="mv-card" data-reveal>
+            <article className="mv-col">
               <h2 style={{ fontSize: 32 }}>Visão</h2>
               <p className="muted">Ser referência entre os escritórios de advocacia e negócios, reconhecido como moderno, inovador, acolhedor e eficiente.</p>
             </article>
           </div>
-          <div className="frame wide" data-reveal>
+          <div className="frame wide">
             <Image src="/img/foto-institucional.jpg" alt="Ambiente do escritório Nilton Cesar dos Santos Advocacia" fill sizes="(max-width: 860px) 100vw, 55vw" />
           </div>
         </div>
@@ -47,19 +47,19 @@ export default function Institucional() {
       <section className="section" style={{ paddingTop: 0 }} aria-labelledby="valores">
         <div className="container">
           <div className="section-head">
-            <h2 id="valores" data-split>Cinco valores</h2>
+            <h2 id="valores">Cinco valores</h2>
             <p className="lead">Os princípios que orientam cada atendimento, do primeiro contato ao fim do processo.</p>
           </div>
           <div className="values">
             {valores.map((v) => (
-              <div className="value" key={v.t} data-reveal>
+              <div className="value" key={v.t}>
                 <h3>{v.t}</h3>
                 <p>{v.d}</p>
               </div>
             ))}
           </div>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 16, marginTop: 48 }} data-reveal>
-            <a className="btn btn-primary" href={whatsappLink()} target="_blank" rel="noopener" data-magnetic>{ctaPrincipal}</a>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 16, marginTop: 48 }}>
+            <a className="btn btn-primary" href={whatsappLink()} target="_blank" rel="noopener">{ctaPrincipal}</a>
             <Link className="btn btn-ghost" href="/areas-de-atuacao">Ver áreas de atuação</Link>
           </div>
         </div>

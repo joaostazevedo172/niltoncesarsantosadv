@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export default function PageHero({ crumbs, label, titulo, lead }: { crumbs: { href: string; label: string }[]; label?: string; titulo: string; lead?: string }) {
+export default function PageHero({ crumbs, titulo, lead }: { crumbs: { href: string; label: string }[]; label?: string; titulo: string; lead?: string }) {
   return (
     <section className="page-hero">
       <div className="container">
@@ -13,9 +13,8 @@ export default function PageHero({ crumbs, label, titulo, lead }: { crumbs: { hr
             </span>
           ))}
         </nav>
-        {label && <p className="label" style={{ marginTop: 32 }}>{label}</p>}
-        <h1 data-split>{titulo}</h1>
-        {lead && <p className="lead" data-reveal>{lead}</p>}
+        <h1>{titulo}</h1>
+        {lead && <p className="lead">{lead}</p>}
       </div>
     </section>
   );

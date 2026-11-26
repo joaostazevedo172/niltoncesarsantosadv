@@ -1,10 +1,13 @@
 // As 16 áreas de atuação do site antigo, agora com conteúdo próprio.
 // Texto informativo, sem promessa de resultado, preço ou captação (Provimento OAB 205/2021).
 
+export type Grupo = "pessoas" | "empresas" | "publico";
+
 export type Area = {
   slug: string; // mesmo slug do site antigo (as URLs antigas redirecionam para cá)
   titulo: string;
   icone: string;
+  grupo: Grupo;
   termo: string; // como as pessoas buscam no Google ("advogado criminal")
   resumo: string;
   intro: string[];
@@ -15,6 +18,7 @@ export type Area = {
 export const areas: Area[] = [
   {
     slug: "civel",
+    grupo: "pessoas",
     titulo: "Direito Cível",
     icone: "Scale",
     termo: "advogado cível",
@@ -39,6 +43,7 @@ export const areas: Area[] = [
   },
   {
     slug: "recuperacao-judicial",
+    grupo: "empresas",
     titulo: "Recuperação Judicial",
     icone: "TrendingUp",
     termo: "advogado de recuperação judicial",
@@ -63,6 +68,7 @@ export const areas: Area[] = [
   },
   {
     slug: "propriedade-intelectual",
+    grupo: "empresas",
     titulo: "Propriedade Intelectual",
     icone: "Lightbulb",
     termo: "advogado de propriedade intelectual",
@@ -87,6 +93,7 @@ export const areas: Area[] = [
   },
   {
     slug: "direito-societario",
+    grupo: "empresas",
     titulo: "Direito Societário",
     icone: "Handshake",
     termo: "advogado societário",
@@ -111,6 +118,7 @@ export const areas: Area[] = [
   },
   {
     slug: "contencioso-tributario",
+    grupo: "empresas",
     titulo: "Contencioso Tributário",
     icone: "Receipt",
     termo: "advogado tributarista",
@@ -135,6 +143,7 @@ export const areas: Area[] = [
   },
   {
     slug: "direito-administrativo",
+    grupo: "publico",
     titulo: "Direito Administrativo",
     icone: "Landmark",
     termo: "advogado de direito administrativo",
@@ -159,6 +168,7 @@ export const areas: Area[] = [
   },
   {
     slug: "direito-ambiental",
+    grupo: "publico",
     titulo: "Direito Ambiental",
     icone: "Leaf",
     termo: "advogado ambiental",
@@ -183,6 +193,7 @@ export const areas: Area[] = [
   },
   {
     slug: "direito-eleitoral",
+    grupo: "publico",
     titulo: "Direito Eleitoral",
     icone: "Vote",
     termo: "advogado eleitoral",
@@ -207,6 +218,7 @@ export const areas: Area[] = [
   },
   {
     slug: "criminal",
+    grupo: "pessoas",
     titulo: "Direito Criminal",
     icone: "Gavel",
     termo: "advogado criminal",
@@ -231,6 +243,7 @@ export const areas: Area[] = [
   },
   {
     slug: "direito-desportivo-e-do-entretenimento",
+    grupo: "empresas",
     titulo: "Direito Desportivo e do Entretenimento",
     icone: "Trophy",
     termo: "advogado de direito desportivo",
@@ -255,6 +268,7 @@ export const areas: Area[] = [
   },
   {
     slug: "direito-do-consumidor",
+    grupo: "pessoas",
     titulo: "Direito do Consumidor",
     icone: "ShoppingBag",
     termo: "advogado do consumidor",
@@ -279,6 +293,7 @@ export const areas: Area[] = [
   },
   {
     slug: "direito-sucessorio-e-familia",
+    grupo: "pessoas",
     titulo: "Direito de Família e Sucessões",
     icone: "Users",
     termo: "advogado de família",
@@ -303,6 +318,7 @@ export const areas: Area[] = [
   },
   {
     slug: "direito-imobiliario-notarial-e-registral",
+    grupo: "pessoas",
     titulo: "Direito Imobiliário, Notarial e Registral",
     icone: "House",
     termo: "advogado imobiliário",
@@ -327,6 +343,7 @@ export const areas: Area[] = [
   },
   {
     slug: "direito-de-saude",
+    grupo: "pessoas",
     titulo: "Direito da Saúde",
     icone: "HeartPulse",
     termo: "advogado de direito à saúde",
@@ -351,6 +368,7 @@ export const areas: Area[] = [
   },
   {
     slug: "direito-de-telecomunicacoes",
+    grupo: "empresas",
     titulo: "Direito de Telecomunicações",
     icone: "RadioTower",
     termo: "advogado de telecomunicações",
@@ -375,6 +393,7 @@ export const areas: Area[] = [
   },
   {
     slug: "direito-bancario",
+    grupo: "pessoas",
     titulo: "Direito Bancário",
     icone: "Banknote",
     termo: "advogado bancário",
@@ -400,3 +419,9 @@ export const areas: Area[] = [
 ];
 
 export const getArea = (slug: string) => areas.find((a) => a.slug === slug);
+
+export const grupos: { id: Grupo; titulo: string; texto: string }[] = [
+  { id: "pessoas", titulo: "Pessoas e famílias", texto: "Questões do dia a dia, do contrato à herança." },
+  { id: "empresas", titulo: "Empresas e negócios", texto: "Da constituição da sociedade à crise financeira." },
+  { id: "publico", titulo: "Setor público e eleições", texto: "Licitações, licenças, servidores e campanhas." },
+];

@@ -44,7 +44,7 @@ export default function Header() {
                 {n.label}
               </Link>
             ))}
-            <a className="btn btn-primary" href={whatsappLink()} target="_blank" rel="noopener" data-magnetic>
+            <a className="btn btn-primary" href={whatsappLink()} target="_blank" rel="noopener">
               {ctaPrincipal}
             </a>
           </nav>

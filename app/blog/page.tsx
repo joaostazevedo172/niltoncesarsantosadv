@@ -20,12 +20,12 @@ export default function Blog() {
           {posts.length === 0 ? (
             <p className="lead">Os primeiros artigos serão publicados em breve. Enquanto isso, veja as <Link className="link link-accent" href="/areas-de-atuacao">áreas de atuação</Link>.</p>
           ) : (
-            <div className="areas-grid">
+            <div className="stack-lg">
               {posts.map((p) => (
-                <Link key={p.slug} href={`/blog/${p.slug}`} className="area-card" data-reveal>
-                  <p className="label">{new Date(p.data).toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" })}</p>
+                <Link key={p.slug} href={`/blog/${p.slug}`} className="post-row">
                   <h3>{p.titulo}</h3>
                   <p>{p.resumo}</p>
+                  <time dateTime={p.data}>{new Date(p.data).toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" })}</time>
                 </Link>
               ))}
             </div>

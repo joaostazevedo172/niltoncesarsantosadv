@@ -26,34 +26,34 @@ const municipios = ["Trajano de Moraes", "São Pedro da Aldeia", "Arraial do Cab
 export default function Profissional() {
   return (
     <>
-      <PageHero crumbs={[{ href: "/profissional", label: "Profissional" }]} label={site.oab} titulo={`Dr. ${site.advogado}`} lead="Advogado, ex-professor da UFF e procurador de quatro municípios fluminenses." />
+      <PageHero crumbs={[{ href: "/profissional", label: "Profissional" }]} titulo={`Dr. ${site.advogado}`} lead={`${site.oab}. Advogado, ex-professor da UFF e procurador de quatro municípios fluminenses.`} />
 
       <section className="section">
         <div className="container split" style={{ alignItems: "start" }}>
           <div style={{ position: "sticky", top: "calc(var(--header-h) + 24px)" }}>
-            <div className="frame portrait" data-reveal>
+            <div className="frame portrait">
               <Image src="/img/foto-profissional.jpg" alt={`Dr. ${site.advogado}, advogado ${site.oab}`} fill priority sizes="(max-width: 860px) 100vw, 45vw" />
             </div>
           </div>
           <div style={{ display: "grid", gap: 48 }}>
             <div style={{ display: "grid", gap: 16 }}>
-              <h2 data-split>Trajetória</h2>
+              <h2>Trajetória</h2>
               <p className="lead">{site.nomeCompleto} construiu a carreira entre a sala de aula, a advocacia privada e a assessoria jurídica a municípios.</p>
             </div>
             <ol className="timeline">
               {trajetoria.map((t) => (
-                <li key={t.yr} data-reveal>
+                <li key={t.yr}>
                   <span className="yr">{t.yr}</span>
                   <p>{t.d}</p>
                 </li>
               ))}
             </ol>
-            <div style={{ display: "grid", gap: 16 }} data-reveal>
+            <div style={{ display: "grid", gap: 16 }}>
               <h3>Municípios assessorados</h3>
               <div className="chips">{municipios.map((m) => <span className="chip" key={m}>{m}</span>)}</div>
             </div>
-            <div data-reveal>
-              <a className="btn btn-primary" href={whatsappLink()} target="_blank" rel="noopener" data-magnetic>
+            <div>
+              <a className="btn btn-primary" href={whatsappLink()} target="_blank" rel="noopener">
                 <FaWhatsapp size={18} aria-hidden /> {ctaPrincipal}
               </a>
             </div>

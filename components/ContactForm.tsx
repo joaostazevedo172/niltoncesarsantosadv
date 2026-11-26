@@ -77,7 +77,7 @@ export default function ContactForm({ areaInicial = "" }: { areaInicial?: string
         <label htmlFor="mensagem">Mensagem (opcional)</label>
         <textarea id="mensagem" name="mensagem" />
       </div>
-      <button className="btn btn-primary" type="submit" data-magnetic>
+      <button className="btn btn-primary" type="submit">
         Enviar pelo WhatsApp <ArrowRight size={16} aria-hidden />
       </button>
       <p className="form-note">

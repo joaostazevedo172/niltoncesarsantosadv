@@ -3,8 +3,8 @@ export default function Quote() {
   return (
     <section className="on-night section" aria-labelledby="citacao">
       <div className="container">
-        <p className="label" id="citacao" data-reveal>O que orienta o escritório</p>
-        <blockquote style={{ margin: "32px 0 0" }}>
+        <h2 className="sr-only" id="citacao">Citação que orienta o escritório</h2>
+        <blockquote style={{ margin: 0 }}>
           <p className="quote" data-scrub-words aria-label={frase}>
             {frase.split(" ").map((w, i) => (
               <span key={i} aria-hidden>
@@ -12,7 +12,7 @@ export default function Quote() {
               </span>
             ))}
           </p>
-          <footer className="quote-by" data-reveal>Heráclito Fontoura Sobral Pinto, advogado e jurista</footer>
+          <footer className="quote-by">Heráclito Fontoura Sobral Pinto, advogado e jurista</footer>
         </blockquote>
       </div>
     </section>

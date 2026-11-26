@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check, Plus, ArrowRight } from "lucide-react";
 import PageHero from "@/components/PageHero";
-import AreaCard from "@/components/AreaCard";
+import { AreaRows } from "@/components/AreaList";
 import ContactSection from "@/components/ContactSection";
 import JsonLd from "@/components/JsonLd";
 import { areas, getArea } from "@/lib/areas";
@@ -41,7 +41,6 @@ export default async function AreaPage({ params }: Props) {
     <>
       <PageHero
         crumbs={[{ href: "/areas-de-atuacao", label: "Áreas de atuação" }, { href: `/areas-de-atuacao/${area.slug}`, label: area.titulo }]}
-        label={`${termo} em ${localCurto}`}
         titulo={area.titulo}
         lead={area.resumo}
       />
@@ -49,30 +48,30 @@ export default async function AreaPage({ params }: Props) {
       <section className="section">
         <div className="container area-layout">
           <div style={{ display: "grid", gap: 64 }}>
-            <div className="prose" style={{ fontSize: 19 }} data-reveal>
+            <div className="prose" style={{ fontSize: 19 }}>
               {area.intro.map((p, i) => <p key={i}>{p}</p>)}
             </div>
 
             <div style={{ display: "grid", gap: 24 }}>
-              <h2 data-split>Como o escritório atua</h2>
+              <h2>Como o escritório atua</h2>
               <ul className="checklist">
                 {area.servicos.map((s) => (
-                  <li key={s} data-reveal><Check size={18} aria-hidden /> {s}</li>
+                  <li key={s}><Check size={18} aria-hidden /> {s}</li>
                 ))}
               </ul>
             </div>
 
             <div style={{ display: "grid", gap: 24 }}>
-              <h2 data-split>Como funciona o atendimento</h2>
-              <div className="steps">
-                <div className="step" data-reveal><h3>Primeiro contato</h3><p>Você descreve a situação pelo WhatsApp ou pelo formulário e agenda uma conversa.</p></div>
-                <div className="step" data-reveal><h3>Análise do caso</h3><p>O Dr. Nilton avalia documentos e prazos e explica os caminhos possíveis e os riscos de cada um.</p></div>
-                <div className="step" data-reveal><h3>Acompanhamento</h3><p>Com a estratégia definida, você recebe retorno sobre cada etapa, do acordo ao processo.</p></div>
-              </div>
+              <h2>Como funciona o atendimento</h2>
+              <ol className="steps">
+                <li><h3>Primeiro contato</h3><p>Você descreve a situação pelo WhatsApp ou pelo formulário e agenda uma conversa.</p></li>
+                <li><h3>Análise do caso</h3><p>O Dr. Nilton avalia documentos e prazos e explica os caminhos possíveis e os riscos de cada um.</p></li>
+                <li><h3>Acompanhamento</h3><p>Com a estratégia definida, você recebe retorno sobre cada etapa, do acordo ao processo.</p></li>
+              </ol>
             </div>
 
             <div style={{ display: "grid", gap: 8 }} className="faq">
-              <h2 data-split>Dúvidas frequentes</h2>
+              <h2>Dúvidas frequentes</h2>
               <div style={{ marginTop: 16 }}>
                 {area.perguntas.map((q) => (
                   <details key={q.p}>
@@ -86,10 +85,9 @@ export default async function AreaPage({ params }: Props) {
           </div>
 
           <aside className="aside-card" aria-label="Atendimento">
-            <p className="label">Atendimento</p>
             <h3 style={{ fontSize: 28 }}>{area.titulo} em Búzios e região</h3>
             <p className="muted" style={{ fontSize: 16 }}>Atendimento direto com o Dr. {site.advogado}, {site.oab}.</p>
-            <a className="btn btn-primary" href={whatsappLink(`Olá, Dr. Nilton. Gostaria de falar sobre ${area.titulo}.`)} target="_blank" rel="noopener" data-magnetic>
+            <a className="btn btn-primary" href={whatsappLink(`Olá, Dr. Nilton. Gostaria de falar sobre ${area.titulo}.`)} target="_blank" rel="noopener">
               <FaWhatsapp size={18} aria-hidden /> {ctaPrincipal}
             </a>
             <p className="form-note">WhatsApp {site.whatsapp.exibicao}</p>
@@ -97,12 +95,12 @@ export default async function AreaPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="section" style={{ background: "var(--canvas-2)" }} aria-labelledby="outras">
+      <section className="section section-tint" aria-labelledby="outras">
         <div className="container">
           <div className="section-head" style={{ marginBottom: 32 }}>
-            <h2 id="outras" data-split>Outras áreas de atuação</h2>
+            <h2 id="outras">Outras áreas de atuação</h2>
           </div>
-          <div className="areas-grid">{relacionadas.map((a) => <AreaCard key={a.slug} area={a} />)}</div>
+          <AreaRows items={relacionadas} />
           <p style={{ marginTop: 32 }}><Link className="link link-accent" href="/areas-de-atuacao">Ver as 16 áreas <ArrowRight size={14} style={{ display: "inline", verticalAlign: "-2px" }} aria-hidden /></Link></p>
         </div>
       </section>
