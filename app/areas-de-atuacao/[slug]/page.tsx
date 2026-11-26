@@ -105,7 +105,7 @@ export default async function AreaPage({ params }: Props) {
         </div>
       </section>
 
-      <ContactSection titulo={`Fale sobre ${area.titulo.replace(/^Direito (de |do |da )?/, (m) => m.toLowerCase())}`} areaInicial={area.titulo} />
+      <ContactSection titulo={`Fale sobre ${area.titulo}`} areaInicial={area.titulo} />
 
       <JsonLd data={breadcrumb([{ name: "Início", path: "/" }, { name: "Áreas de atuação", path: "/areas-de-atuacao" }, { name: area.titulo, path: `/areas-de-atuacao/${area.slug}` }])} />
       <JsonLd data={{
