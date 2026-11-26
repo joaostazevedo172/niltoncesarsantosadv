@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X, ArrowRight } from "lucide-react";
 import { nav, whatsappLink, ctaPrincipal, site } from "@/lib/site";
 
@@ -11,6 +11,10 @@ export default function Header() {
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
   const overHero = pathname === "/";
+  const menuBtn = useRef<HTMLButtonElement>(null);
+  const closeBtn = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const wasOpen = useRef(false);
 
   useEffect(() => {
     const onScroll = () => setSolid(window.scrollY > 24);
@@ -22,7 +26,20 @@ export default function Header() {
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
     document.documentElement.style.overflow = open ? "hidden" : "";
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    // foco entra no menu ao abrir e volta ao botão ao fechar
+    // espera o menu ficar visível (transição de visibility) antes de focar
+    if (open) setTimeout(() => closeBtn.current?.focus(), 40);
+    else if (wasOpen.current) menuBtn.current?.focus();
+    wasOpen.current = open;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Tab" && open && drawerRef.current) {
+        const f = drawerRef.current.querySelectorAll<HTMLElement>("a, button");
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
@@ -48,14 +65,14 @@ export default function Header() {
               {ctaPrincipal}
             </a>
           </nav>
-          <button className="menu-btn" aria-label="Abrir menu" aria-expanded={open} aria-controls="drawer" onClick={() => setOpen(true)}>
+          <button ref={menuBtn} className="menu-btn" aria-label="Abrir menu" aria-expanded={open} aria-controls="drawer" onClick={() => setOpen(true)}>
             <Menu size={20} aria-hidden />
           </button>
         </div>
       </header>
 
-      <div id="drawer" className={`drawer ${open ? "open" : ""}`} role="dialog" aria-modal="true" aria-label="Menu" inert={!open}>
-        <button className="menu-btn drawer-close" style={{ display: "inline-flex" }} aria-label="Fechar menu" onClick={() => setOpen(false)}>
+      <div ref={drawerRef} id="drawer" className={`drawer ${open ? "open" : ""}`} role="dialog" aria-modal="true" aria-label="Menu" inert={!open}>
+        <button ref={closeBtn} className="menu-btn drawer-close" style={{ display: "inline-flex" }} aria-label="Fechar menu" onClick={() => setOpen(false)}>
           <X size={20} aria-hidden />
         </button>
         <Link href="/" className="big">Início</Link>
@@ -67,7 +84,7 @@ export default function Header() {
         <a className="btn btn-primary" style={{ marginTop: 24 }} href={whatsappLink()} target="_blank" rel="noopener">
           {ctaPrincipal} <ArrowRight size={16} aria-hidden />
         </a>
-        <p style={{ marginTop: 16, color: "var(--night-gray)", fontSize: 15 }}>WhatsApp {site.whatsapp.exibicao}</p>
+        <p style={{ marginTop: 16, color: "var(--night-gray)", fontSize: 16 }}>WhatsApp {site.whatsapp.exibicao}</p>
       </div>
     </>
   );

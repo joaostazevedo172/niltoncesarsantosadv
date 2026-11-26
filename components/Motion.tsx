@@ -72,9 +72,9 @@ export default function Motion() {
       if (hero) {
         const tl = gsap.timeline({ defaults: { ease: EASE } });
         tl.from("[data-hero-glow]", { opacity: 0, duration: 1.6 }, 0)
-          .from("[data-hero-photo]", { opacity: 0, y: 48, scale: 1.04, duration: 1.4, transformOrigin: "50% 100%" }, 0.1)
-          .fromTo("[data-hero-arc] circle", { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 2, ease: "power2.inOut" }, 0.2)
-          .from("[data-hero-item]", { opacity: 0, y: 16, duration: 1, stagger: 0.1 }, 0.7);
+          .from("[data-hero-photo]", { opacity: 0, y: 40, scale: 1.03, duration: 1.2, transformOrigin: "50% 100%" }, 0.1)
+          .fromTo("[data-hero-arc] circle", { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.6, ease: "power2.inOut" }, 0.2)
+          .from("[data-hero-item]", { opacity: 0, y: 16, duration: 0.8, stagger: 0.1 }, 0.6);
         // parallax suave do retrato e do arco ao rolar
         gsap.to("[data-hero-photo]", { yPercent: 8, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true } });
         gsap.to("[data-hero-arc]", { yPercent: -10, rotate: 12, ease: "none", scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true } });

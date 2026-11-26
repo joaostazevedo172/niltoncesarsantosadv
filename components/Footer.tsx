@@ -10,9 +10,9 @@ export default function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div>
-            <p className="brand-name" style={{ fontSize: 28 }}>Nilton Cesar dos Santos</p>
-            <p style={{ color: "var(--night-gray)", marginTop: 8, fontSize: 15 }}>Advocacia · {site.oab}</p>
-            <p style={{ color: "var(--night-gray)", marginTop: 16, fontSize: 15, maxWidth: "36ch" }}>
+            <p className="brand-name" style={{ fontSize: 30 }}>Nilton Cesar dos Santos</p>
+            <p style={{ color: "var(--night-gray)", marginTop: 8, fontSize: 16 }}>Advocacia · {site.oab}</p>
+            <p style={{ color: "var(--night-gray)", marginTop: 16, fontSize: 16, maxWidth: "36ch" }}>
               Atendimento em {site.cidade} e na {site.regiao}, {site.uf}.
             </p>
             <a className="btn btn-primary" style={{ marginTop: 24 }} href={whatsappLink()} target="_blank" rel="noopener">

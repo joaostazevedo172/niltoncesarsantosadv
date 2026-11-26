@@ -85,7 +85,7 @@ export default async function AreaPage({ params }: Props) {
           </div>
 
           <aside className="aside-card" aria-label="Atendimento">
-            <h3 style={{ fontSize: 28 }}>{area.titulo} em Búzios e região</h3>
+            <h3 style={{ fontSize: 30 }}>{area.titulo} em Búzios e região</h3>
             <p className="muted" style={{ fontSize: 16 }}>Atendimento direto com o Dr. {site.advogado}, {site.oab}.</p>
             <a className="btn btn-primary" href={whatsappLink(`Olá, Dr. Nilton. Gostaria de falar sobre ${area.titulo}.`)} target="_blank" rel="noopener">
               <FaWhatsapp size={18} aria-hidden /> {ctaPrincipal}
