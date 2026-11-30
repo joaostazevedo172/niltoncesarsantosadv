@@ -1,12 +1,157 @@
-// As 16 áreas de atuação do site antigo, agora com conteúdo próprio.
-// Texto informativo, sem promessa de resultado, preço ou captação (Provimento OAB 205/2021).
+// ============================================================================
+// siteConfig — fonte única de todo o conteúdo do site.
+// Textos, contatos, áreas de atuação, trajetória, metodologia, FAQ e dados
+// legais vivem aqui. Componentes e páginas só leem deste arquivo.
+// Conteúdo informativo, sem promessa de resultado, preço ou captação
+// (Código de Ética e Disciplina da OAB e Provimento 205/2021 do CFOAB).
+// ============================================================================
 
+export const site = {
+  url: "https://www.niltoncesardossantos.adv.br",
+  marca: "Nilton Cesar dos Santos",
+  razaoSocial: "Nilton Cesar dos Santos Sociedade Individual de Advocacia",
+  tipoSociedade: "Sociedade Individual de Advocacia",
+  advogado: "Nilton Cesar dos Santos",
+  nomeCompleto: "Nilton Cesar Coutinho Domingos dos Santos",
+  oab: "OAB/RJ 119.061",
+  cidade: "Armação dos Búzios",
+  regiao: "Região dos Lagos",
+  uf: "RJ",
+  localCurto: "Búzios e Região dos Lagos",
+  anosDeAtuacao: "mais de 20 anos",
+  // PENDENTE (cliente): endereço do escritório, e-mail e horário não constam no site atual.
+  endereco: null as null | { rua: string; bairro: string; cidade: string; cep: string; mapa?: string },
+  email: null as null | string,
+  horario: null as null | string,
+  whatsapp: { numero: "5522997009346", exibicao: "(22) 99700-9346", tel: "+5522997009346" },
+  redes: {
+    instagram: { url: "https://www.instagram.com/niltonadvocacia", rotulo: "Instagram", handle: "@niltonadvocacia" },
+    facebook: { url: "https://www.facebook.com/niltonadvocacia", rotulo: "Facebook", handle: "/niltonadvocacia" },
+    youtube: { url: "https://www.youtube.com/channel/UCcomCYIu-nt_79jNQPZD5yw", rotulo: "YouTube", handle: "Canal no YouTube" },
+    // PENDENTE (cliente): URL exata do perfil no LinkedIn.
+    linkedin: { url: "https://www.linkedin.com/search/results/all/?keywords=Nilton%20Cesar%20Coutinho%20Domingos%20dos%20Santos", rotulo: "LinkedIn", handle: "Nilton Cesar dos Santos" },
+  },
+  creditos: { nome: "Web Estúdio BR", url: "https://webestudiobr.vercel.app" },
+} as const;
+
+export const cta = {
+  principal: "Agendar atendimento",
+  mensagemPadrao: "Olá, Dr. Nilton. Gostaria de agendar um atendimento.",
+};
+
+export function whatsappLink(mensagem: string = cta.mensagemPadrao) {
+  return `https://wa.me/${site.whatsapp.numero}?text=${encodeURIComponent(mensagem)}`;
+}
+
+export const nav = [
+  { href: "/areas-de-atuacao", label: "Áreas de atuação" },
+  { href: "/profissional", label: "Dr. Nilton" },
+  { href: "/institucional", label: "O escritório" },
+  { href: "/contato", label: "Contato" },
+];
+
+export const home = {
+  h1: { antes: "Advogado em Búzios e na", destaque: "Região dos Lagos" },
+  lead: `Dr. ${site.advogado}, ${site.oab}. Há ${site.anosDeAtuacao} atende pessoas, empresas e municípios em 16 áreas do Direito, do cível ao criminal.`,
+  meta: [
+    { k: "+ de 20 anos", v: "de advocacia" },
+    { k: "16 áreas", v: "do cível ao criminal" },
+    { k: "4 municípios", v: "assessorados como procurador" },
+  ],
+  areas: { titulo: "Áreas de atuação", texto: "Consultoria, negociação e atuação judicial em 16 áreas, organizadas por quem procura o escritório." },
+  sobre: {
+    titulo: "Dr. Nilton Cesar dos Santos",
+    destaques: [
+      { b: "Formado pela UFF", d: "e aprovado em concurso para professor substituto da universidade em 2002" },
+      { b: "Procurador ou assessor jurídico", d: "de Trajano de Moraes, São Pedro da Aldeia, Arraial do Cabo e Armação dos Búzios" },
+      { b: "Presidente do Rotary Club de Búzios", d: "e com atuação também junto à OAB" },
+      { b: "Atendimento pessoal", d: "do primeiro contato ao fim do caso" },
+    ],
+    paragrafos: [
+      "Natural de Santa Maria Madalena (RJ), formou-se em Direito pela Universidade Federal Fluminense e, no mesmo ano, foi aprovado em concurso para professor substituto da UFF, onde lecionou disciplinas processuais.",
+      "Foi procurador ou assessor jurídico de Trajano de Moraes, São Pedro da Aldeia, Arraial do Cabo e Armação dos Búzios, e presidente do Rotary Club de Búzios.",
+    ],
+  },
+  faq: { titulo: "Dúvidas frequentes", texto: "Respostas gerais e informativas. Cada caso depende de análise individual." },
+  contato: {
+    titulo: "Vamos conversar sobre o seu caso?",
+    texto: "Responda às três etapas abaixo e a sua mensagem chega organizada no WhatsApp do escritório. O atendimento é feito pelo próprio Dr. Nilton.",
+  },
+};
+
+export const citacao = {
+  frase: "A advocacia não é profissão de covardes.",
+  autor: "Heráclito Fontoura Sobral Pinto, advogado e jurista",
+};
+
+export const institucional = {
+  titulo: "Missão, visão e valores",
+  lead: `${site.anosDeAtuacao[0].toUpperCase() + site.anosDeAtuacao.slice(1)} de atuação, com atendimento próximo e conduzido pessoalmente pelo Dr. ${site.advogado}.`,
+  missao: `Prestar serviços jurídicos com ética, qualidade, empenho e excelência, contando com advogados e colaboradores qualificados e ${site.anosDeAtuacao} de atuação.`,
+  visao: "Ser referência entre os escritórios de advocacia e negócios, reconhecido como moderno, inovador, acolhedor e eficiente.",
+  valores: [
+    { t: "Excelência", d: "Eficiência e qualidade no trabalho, buscando superar as expectativas dos clientes." },
+    { t: "Integridade", d: "Respeito à lei, ao trabalho, à verdade e às pessoas." },
+    { t: "Ética", d: "Atenção constante aos princípios que orientam o comportamento humano e profissional." },
+    { t: "Respeito", d: "Consideração com os clientes e com todas as partes envolvidas no processo." },
+    { t: "Comprometimento", d: "Sócios e colaboradores alinhados aos objetivos do escritório e de cada cliente." },
+  ],
+};
+
+export const metodologia = {
+  titulo: "Como cada caso é conduzido",
+  texto: "Quatro compromissos que valem do primeiro contato ao encerramento do caso.",
+  pilares: [
+    { t: "Atendimento pessoal", d: "Quem atende é o próprio Dr. Nilton, do primeiro contato ao fim do caso." },
+    { t: "Sigilo profissional", d: "Tudo o que você conta é protegido pelo sigilo previsto no Estatuto da Advocacia (Lei 8.906/1994)." },
+    { t: "Estratégia antes da ação", d: "Documentos e prazos são analisados antes de qualquer passo, com os caminhos possíveis e os riscos de cada um." },
+    { t: "Acompanhamento transparente", d: "Você recebe retorno sobre cada etapa, do acordo ao processo." },
+  ],
+  etapas: [
+    { t: "Primeiro contato", d: "Você descreve a situação pelo WhatsApp ou pelo formulário e agenda uma conversa." },
+    { t: "Análise do caso", d: "O Dr. Nilton avalia documentos e prazos e explica os caminhos possíveis e os riscos de cada um." },
+    { t: "Acompanhamento", d: "Com a estratégia definida, você recebe retorno sobre cada etapa, do acordo ao processo." },
+  ],
+};
+
+export const profissional = {
+  titulo: `Dr. ${site.advogado}`,
+  lead: `${site.oab}. Advogado, ex-professor da UFF e procurador de quatro municípios fluminenses.`,
+  resumo: `${site.nomeCompleto} construiu a carreira entre a sala de aula, a advocacia privada e a assessoria jurídica a municípios.`,
+  trajetoria: [
+    { yr: "Origem", d: "Natural de Santa Maria Madalena, no interior do estado do Rio de Janeiro." },
+    { yr: "1987", d: "Ingressa na Universidade Federal Fluminense (UFF)." },
+    { yr: "2002", d: "Forma-se em Direito pela UFF e, no mesmo ano, é aprovado em concurso para professor substituto da universidade, lecionando disciplinas processuais." },
+    { yr: "Advocacia", d: "Integra o escritório Correa Pinheiro & Santos e passa a atuar também junto à OAB." },
+    { yr: "Setor público", d: "Procurador ou assessor jurídico dos municípios de Trajano de Moraes, São Pedro da Aldeia, Arraial do Cabo e Armação dos Búzios." },
+    { yr: "Comunidade", d: "Presidente do Rotary Club de Búzios." },
+  ],
+  municipios: ["Trajano de Moraes", "São Pedro da Aldeia", "Arraial do Cabo", "Armação dos Búzios"],
+};
+
+export const legal = {
+  aviso: "Conteúdo de caráter exclusivamente informativo, nos termos do Código de Ética e Disciplina da OAB e do Provimento 205/2021 do CFOAB.",
+  atualizacao: "novembro de 2026",
+};
+
+// Perguntas da página inicial: selecionadas das páginas de área (mesmo texto).
+export const faqHome: { area: string; slug: string; pergunta: number }[] = [
+  { area: "Direito Criminal", slug: "criminal", pergunta: 0 },
+  { area: "Família e Sucessões", slug: "direito-sucessorio-e-familia", pergunta: 0 },
+  { area: "Direito do Consumidor", slug: "direito-do-consumidor", pergunta: 0 },
+  { area: "Direito Imobiliário", slug: "direito-imobiliario-notarial-e-registral", pergunta: 0 },
+  { area: "Direito Bancário", slug: "direito-bancario", pergunta: 0 },
+  { area: "Direito da Saúde", slug: "direito-de-saude", pergunta: 0 },
+];
+
+// ---------------------------------------------------------------------------
+// Áreas de atuação
+// ---------------------------------------------------------------------------
 export type Grupo = "pessoas" | "empresas" | "publico";
 
 export type Area = {
-  slug: string; // mesmo slug do site antigo (as URLs antigas redirecionam para cá)
+  slug: string; // mesmo slug do site anterior (URLs antigas redirecionam)
   titulo: string;
-  icone: string;
   grupo: Grupo;
   termo: string; // como as pessoas buscam no Google ("advogado criminal")
   resumo: string;
@@ -20,7 +165,6 @@ export const areas: Area[] = [
     slug: "civel",
     grupo: "pessoas",
     titulo: "Direito Cível",
-    icone: "Scale",
     termo: "advogado cível",
     resumo: "Contratos, cobranças, indenizações e conflitos entre pessoas e empresas, do acordo extrajudicial à ação na Justiça.",
     intro: [
@@ -45,7 +189,6 @@ export const areas: Area[] = [
     slug: "recuperacao-judicial",
     grupo: "empresas",
     titulo: "Recuperação Judicial",
-    icone: "TrendingUp",
     termo: "advogado de recuperação judicial",
     resumo: "Assessoria a empresas em crise financeira e a credores, da avaliação de viabilidade ao acompanhamento do plano.",
     intro: [
@@ -70,7 +213,6 @@ export const areas: Area[] = [
     slug: "propriedade-intelectual",
     grupo: "empresas",
     titulo: "Propriedade Intelectual",
-    icone: "Lightbulb",
     termo: "advogado de propriedade intelectual",
     resumo: "Registro e proteção de marcas, direitos autorais, softwares e patentes, com defesa contra uso indevido.",
     intro: [
@@ -95,7 +237,6 @@ export const areas: Area[] = [
     slug: "direito-societario",
     grupo: "empresas",
     titulo: "Direito Societário",
-    icone: "Handshake",
     termo: "advogado societário",
     resumo: "Abertura de empresas, contratos sociais, acordos de sócios, reorganizações e solução de conflitos societários.",
     intro: [
@@ -120,7 +261,6 @@ export const areas: Area[] = [
     slug: "contencioso-tributario",
     grupo: "empresas",
     titulo: "Contencioso Tributário",
-    icone: "Receipt",
     termo: "advogado tributarista",
     resumo: "Defesa em autuações fiscais, execuções fiscais e ações para discutir tributos cobrados indevidamente.",
     intro: [
@@ -145,7 +285,6 @@ export const areas: Area[] = [
     slug: "direito-administrativo",
     grupo: "publico",
     titulo: "Direito Administrativo",
-    icone: "Landmark",
     termo: "advogado de direito administrativo",
     resumo: "Licitações, contratos públicos, servidores e processos administrativos, com experiência como procurador municipal.",
     intro: [
@@ -170,7 +309,6 @@ export const areas: Area[] = [
     slug: "direito-ambiental",
     grupo: "publico",
     titulo: "Direito Ambiental",
-    icone: "Leaf",
     termo: "advogado ambiental",
     resumo: "Licenciamento, defesa em autos de infração ambiental e regularização de imóveis em áreas protegidas.",
     intro: [
@@ -195,7 +333,6 @@ export const areas: Area[] = [
     slug: "direito-eleitoral",
     grupo: "publico",
     titulo: "Direito Eleitoral",
-    icone: "Vote",
     termo: "advogado eleitoral",
     resumo: "Assessoria a candidatos, partidos e coligações: registro, prestação de contas, propaganda e ações eleitorais.",
     intro: [
@@ -220,7 +357,6 @@ export const areas: Area[] = [
     slug: "criminal",
     grupo: "pessoas",
     titulo: "Direito Criminal",
-    icone: "Gavel",
     termo: "advogado criminal",
     resumo: "Defesa em inquéritos e processos criminais, audiências de custódia, prisões, recursos e habeas corpus.",
     intro: [
@@ -245,7 +381,6 @@ export const areas: Area[] = [
     slug: "direito-desportivo-e-do-entretenimento",
     grupo: "empresas",
     titulo: "Direito Desportivo e do Entretenimento",
-    icone: "Trophy",
     termo: "advogado de direito desportivo",
     resumo: "Contratos de atletas, clubes, artistas e eventos, direito de imagem e atuação na Justiça Desportiva.",
     intro: [
@@ -270,7 +405,6 @@ export const areas: Area[] = [
     slug: "direito-do-consumidor",
     grupo: "pessoas",
     titulo: "Direito do Consumidor",
-    icone: "ShoppingBag",
     termo: "advogado do consumidor",
     resumo: "Cobranças indevidas, produtos com defeito, negativação irregular, planos e serviços que não cumprem o contratado.",
     intro: [
@@ -295,7 +429,6 @@ export const areas: Area[] = [
     slug: "direito-sucessorio-e-familia",
     grupo: "pessoas",
     titulo: "Direito de Família e Sucessões",
-    icone: "Users",
     termo: "advogado de família",
     resumo: "Divórcio, guarda, pensão alimentícia, união estável, inventário, testamento e planejamento sucessório.",
     intro: [
@@ -320,7 +453,6 @@ export const areas: Area[] = [
     slug: "direito-imobiliario-notarial-e-registral",
     grupo: "pessoas",
     titulo: "Direito Imobiliário, Notarial e Registral",
-    icone: "House",
     termo: "advogado imobiliário",
     resumo: "Compra e venda, regularização, usucapião, locações, condomínios e questões de cartório e registro de imóveis.",
     intro: [
@@ -345,7 +477,6 @@ export const areas: Area[] = [
     slug: "direito-de-saude",
     grupo: "pessoas",
     titulo: "Direito da Saúde",
-    icone: "HeartPulse",
     termo: "advogado de direito à saúde",
     resumo: "Negativas de planos de saúde, reajustes abusivos, acesso a medicamentos e tratamentos pelo SUS.",
     intro: [
@@ -370,7 +501,6 @@ export const areas: Area[] = [
     slug: "direito-de-telecomunicacoes",
     grupo: "empresas",
     titulo: "Direito de Telecomunicações",
-    icone: "RadioTower",
     termo: "advogado de telecomunicações",
     resumo: "Assessoria a provedores e empresas do setor e defesa de usuários em conflitos com operadoras.",
     intro: [
@@ -395,7 +525,6 @@ export const areas: Area[] = [
     slug: "direito-bancario",
     grupo: "pessoas",
     titulo: "Direito Bancário",
-    icone: "Banknote",
     termo: "advogado bancário",
     resumo: "Revisão de contratos, juros abusivos, superendividamento, fraudes e golpes bancários e defesa em execuções.",
     intro: [

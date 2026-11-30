@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import ContactSection from "@/components/ContactSection";
+import ContactCTA from "@/components/ContactCTA";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumb } from "@/lib/schema";
-import { site } from "@/lib/site";
+import { site } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
   title: "Contato e agendamento",
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function Contato() {
   return (
     <>
-      <ContactSection h1 titulo="Contato e agendamento" />
+      <ContactCTA h1 titulo="Contato e agendamento" />
       <JsonLd data={breadcrumb([{ name: "Início", path: "/" }, { name: "Contato", path: "/contato" }])} />
     </>
   );

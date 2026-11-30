@@ -1,72 +1,41 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
-import PageHero from "@/components/PageHero";
-import Quote from "@/components/Quote";
+import PageHead from "@/components/PageHead";
+import Manifesto from "@/components/Manifesto";
+import ContactCTA from "@/components/ContactCTA";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumb } from "@/lib/schema";
-import { site, whatsappLink, ctaPrincipal } from "@/lib/site";
+import { institucional, metodologia, site } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
-  title: "Institucional: missão, visão e valores",
-  description: `Conheça o escritório ${site.nome}: ${site.anosDeAtuacao} de atuação, missão, visão e os valores de excelência, integridade, ética, respeito e comprometimento.`,
+  title: "O escritório: missão, visão e valores",
+  description: `Conheça a ${site.razaoSocial}: ${site.anosDeAtuacao} de atuação, missão, visão, valores e como cada caso é conduzido.`,
   alternates: { canonical: "/institucional" },
 };
-
-const valores = [
-  { t: "Excelência", d: "Eficiência e qualidade no trabalho, buscando superar as expectativas dos clientes." },
-  { t: "Integridade", d: "Respeito à lei, ao trabalho, à verdade e às pessoas." },
-  { t: "Ética", d: "Atenção constante aos princípios que orientam o comportamento humano e profissional." },
-  { t: "Respeito", d: "Consideração com os clientes e com todas as partes envolvidas no processo." },
-  { t: "Comprometimento", d: "Sócios e colaboradores alinhados aos objetivos do escritório e de cada cliente." },
-];
 
 export default function Institucional() {
   return (
     <>
-      <PageHero crumbs={[{ href: "/institucional", label: "Institucional" }]} titulo="Missão, visão e valores do escritório" lead={`${site.anosDeAtuacao[0].toUpperCase() + site.anosDeAtuacao.slice(1)} de atuação, com atendimento próximo e conduzido pessoalmente pelo Dr. ${site.advogado}.`} />
-
+      <PageHead crumbs={[{ href: "/institucional", label: "O escritório" }]} eyebrow={site.tipoSociedade} titulo={institucional.titulo} lead={institucional.lead} />
       <section className="section">
-        <div className="container split reverse">
-          <div style={{ display: "grid", gap: 48 }}>
-            <article className="mv-col">
-              <h2 style={{ fontSize: 32 }}>Missão</h2>
-              <p className="muted">Prestar serviços jurídicos com ética, qualidade, empenho e excelência, contando com advogados e colaboradores qualificados e {site.anosDeAtuacao} de atuação.</p>
-            </article>
-            <article className="mv-col">
-              <h2 style={{ fontSize: 32 }}>Visão</h2>
-              <p className="muted">Ser referência entre os escritórios de advocacia e negócios, reconhecido como moderno, inovador, acolhedor e eficiente.</p>
-            </article>
-          </div>
-          <div className="frame wide">
-            <Image src="/img/foto-institucional.jpg" alt="Ambiente do escritório Nilton Cesar dos Santos Advocacia" fill sizes="(max-width: 860px) 100vw, 55vw" />
-          </div>
-        </div>
-      </section>
-
-      <section className="section" style={{ paddingTop: 0 }} aria-labelledby="valores">
         <div className="container">
-          <div className="section-head">
-            <h2 id="valores">Cinco valores</h2>
-            <p className="lead">Os princípios que orientam cada atendimento, do primeiro contato ao fim do processo.</p>
+          <div className="mv">
+            <div className="mv-card" data-fade><h2 className="eyebrow">Missão</h2><p>{institucional.missao}</p></div>
+            <div className="mv-card" data-fade><h2 className="eyebrow">Visão</h2><p>{institucional.visao}</p></div>
           </div>
-          <div className="values">
-            {valores.map((v) => (
-              <div className="value" key={v.t}>
-                <h3>{v.t}</h3>
-                <p>{v.d}</p>
-              </div>
-            ))}
-          </div>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 16, marginTop: 48 }}>
-            <a className="btn btn-primary" href={whatsappLink()} target="_blank" rel="noopener">{ctaPrincipal}</a>
-            <Link className="btn btn-ghost" href="/areas-de-atuacao">Ver áreas de atuação</Link>
-          </div>
+          <h2 className="sr-only">Valores</h2>
+          <ul className="values" data-fade>{institucional.valores.map((v) => <li key={v.t}><h3 style={{ fontSize: "1rem", fontWeight: 700, marginBottom: 6 }}>{v.t}</h3><p>{v.d}</p></li>)}</ul>
         </div>
       </section>
-
-      <Quote />
-      <JsonLd data={breadcrumb([{ name: "Início", path: "/" }, { name: "Institucional", path: "/institucional" }])} />
+      <Manifesto solo={false} />
+      <section className="section alt" aria-labelledby="metodo">
+        <div className="container">
+          <div className="sec-head"><span className="eyebrow">Diferenciais</span><h2 id="metodo" data-reveal-words>{`${metodologia.titulo}.`}</h2><p data-fade>{metodologia.texto}</p></div>
+          <div className="difs">{metodologia.pilares.map((p, i) => <div className="dif" key={p.t} data-fade><span className="n">0{i + 1}</span><h3>{p.t}</h3><p>{p.d}</p></div>)}</div>
+          <ol className="steps" style={{ marginTop: 20 }} aria-label="Etapas do atendimento">{metodologia.etapas.map((e, i) => <li className="step" key={e.t} data-fade><span className="num">0{i + 1}</span><h3>{e.t}</h3><p>{e.d}</p></li>)}</ol>
+        </div>
+      </section>
+      <ContactCTA />
+      <JsonLd data={breadcrumb([{ name: "Início", path: "/" }, { name: "O escritório", path: "/institucional" }])} />
     </>
   );
 }

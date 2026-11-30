@@ -1,44 +1,17 @@
 import { FaInstagram, FaFacebookF, FaYoutube, FaLinkedinIn, FaWhatsapp } from "react-icons/fa6";
-import { site, whatsappLink } from "@/lib/site";
+import { site, whatsappLink } from "@/lib/siteConfig";
 
-export const redes = [
-  { href: site.redes.instagram, label: "Instagram", handle: "@niltonadvocacia", Icon: FaInstagram },
-  { href: site.redes.facebook, label: "Facebook", handle: "/niltonadvocacia", Icon: FaFacebookF },
-  { href: site.redes.youtube, label: "YouTube", handle: "Canal no YouTube", Icon: FaYoutube },
-  { href: site.redes.linkedin, label: "LinkedIn", handle: "Nilton Cesar dos Santos", Icon: FaLinkedinIn },
-];
+const icones = { instagram: FaInstagram, facebook: FaFacebookF, youtube: FaYoutube, linkedin: FaLinkedinIn } as const;
+export const redes = (Object.keys(site.redes) as (keyof typeof site.redes)[]).map((k) => ({ ...site.redes[k], Icon: icones[k] }));
 
-export function SocialIcons() {
+/** Botões em pílula das redes (padrão do rodapé da base). */
+export function Socials() {
   return (
-    <div className="social">
-      {redes.map(({ href, label, Icon }) => (
-        <a key={label} href={href} target="_blank" rel="noopener" aria-label={label}>
-          <Icon size={18} aria-hidden />
-        </a>
+    <div className="socials">
+      <a href={whatsappLink()} target="_blank" rel="noopener noreferrer"><FaWhatsapp size={17} aria-hidden /> WhatsApp</a>
+      {redes.map(({ url, rotulo, Icon }) => (
+        <a key={rotulo} href={url} target="_blank" rel="noopener noreferrer"><Icon size={16} aria-hidden /> {rotulo}</a>
       ))}
     </div>
   );
 }
-
-export function ContactList() {
-  return (
-    <ul className="contact-list">
-      <li>
-        <a href={whatsappLink()} target="_blank" rel="noopener">
-          <FaWhatsapp size={22} aria-hidden />
-          <span>WhatsApp<small>{site.whatsapp.exibicao}</small></span>
-        </a>
-      </li>
-      {redes.map(({ href, label, handle, Icon }) => (
-        <li key={label}>
-          <a href={href} target="_blank" rel="noopener">
-            <Icon size={20} aria-hidden />
-            <span>{label}<small>{handle}</small></span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-export { FaWhatsapp };

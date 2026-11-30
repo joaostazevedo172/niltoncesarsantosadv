@@ -1,23 +1,23 @@
 import type { Metadata } from "next";
-import PageHero from "@/components/PageHero";
-import AreaIndex from "@/components/AreaList";
+import PageHead from "@/components/PageHead";
+import AreaCards from "@/components/AreaCards";
+import ContactCTA from "@/components/ContactCTA";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumb } from "@/lib/schema";
-import { localCurto } from "@/lib/site";
+import { home, site } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
-  title: `Áreas de atuação em ${localCurto}`,
-  description: `As 16 áreas do Direito atendidas pelo escritório Nilton Cesar dos Santos em Búzios e Região dos Lagos: cível, criminal, família, imobiliário, bancário, tributário e mais.`,
+  title: `Áreas de atuação em ${site.localCurto}`,
+  description: "As 16 áreas do Direito atendidas pelo escritório Nilton Cesar dos Santos em Búzios e Região dos Lagos: cível, criminal, família, imobiliário, bancário, tributário e mais.",
   alternates: { canonical: "/areas-de-atuacao" },
 };
 
 export default function Areas() {
   return (
     <>
-      <PageHero crumbs={[{ href: "/areas-de-atuacao", label: "Áreas de atuação" }]} titulo="Áreas de atuação" lead="Consultoria, negociação e atuação judicial para pessoas, empresas e órgãos públicos. Escolha a área para ver como o escritório atua." />
-      <section className="section">
-        <div className="container"><AreaIndex /></div>
-      </section>
+      <PageHead crumbs={[{ href: "/areas-de-atuacao", label: "Áreas de atuação" }]} eyebrow="16 áreas" titulo="Áreas de atuação" lead={home.areas.texto} />
+      <section className="section alt"><div className="container"><AreaCards /></div></section>
+      <ContactCTA />
       <JsonLd data={breadcrumb([{ name: "Início", path: "/" }, { name: "Áreas de atuação", path: "/areas-de-atuacao" }])} />
     </>
   );

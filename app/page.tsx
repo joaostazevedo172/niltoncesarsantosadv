@@ -1,73 +1,117 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
-import { site } from "@/lib/site";
-import AreaIndex from "@/components/AreaList";
-import Quote from "@/components/Quote";
-import ContactSection from "@/components/ContactSection";
-import HeroHome from "@/components/HeroHome";
+import { ArrowRight, Check } from "lucide-react";
+import HeroSequence from "@/components/HeroSequence";
+import Manifesto from "@/components/Manifesto";
+import Marquee from "@/components/Marquee";
+import AreaCards from "@/components/AreaCards";
+import Faq from "@/components/Faq";
+import ContactCTA from "@/components/ContactCTA";
+import { home, site, metodologia, institucional, faqHome, areas } from "@/lib/siteConfig";
 
 export default function Home() {
+  const faq = faqHome.map((f) => {
+    const a = areas.find((x) => x.slug === f.slug)!;
+    return { ...a.perguntas[f.pergunta], href: `/areas-de-atuacao/${f.slug}`, fonte: f.area };
+  });
+
   return (
     <>
-      <HeroHome />
+      <HeroSequence />
+      <Manifesto />
+      <Marquee />
 
-      <section className="section" id="areas" aria-labelledby="areas-titulo">
-        <div className="container">
-          <div className="section-head">
-            <h2 id="areas-titulo">Áreas de atuação</h2>
-            <p className="lead">Consultoria, negociação e atuação judicial em 16 áreas, organizadas por quem procura o escritório.</p>
+      {/* Sobre */}
+      <section className="section" id="sobre" aria-labelledby="sobre-titulo">
+        <div className="container about">
+          <div className="about-visual" data-fade>
+            <div className="plx" data-parallax="6"><Image src="/img/dr-nilton-escritorio.jpg" alt={`Dr. ${site.advogado} em seu escritório`} fill sizes="(max-width: 900px) 100vw, 45vw" /></div>
+            <div className="tag"><b>●</b>&nbsp; Dr. Nilton · <span className="num">{site.oab}</span></div>
           </div>
-          <AreaIndex />
+          <div className="about-text">
+            <span className="eyebrow">Sobre</span>
+            <h2 id="sobre-titulo" data-reveal-words>{home.sobre.titulo}</h2>
+            {home.sobre.paragrafos.map((p) => <p key={p} data-fade>{p}</p>)}
+            <ul className="valores" data-fade>
+              {home.sobre.destaques.map((d) => (
+                <li key={d.b}><Check aria-hidden /><span><b style={{ color: "var(--ink)" }}>{d.b}</b> {d.d}</span></li>
+              ))}
+            </ul>
+            <Link className="btn ghost" href="/profissional">Conhecer a trajetória <ArrowRight className="arrow" size={16} aria-hidden /></Link>
+          </div>
         </div>
       </section>
 
-      <Quote />
-
-      <section className="section" aria-labelledby="prof-titulo">
-        <div className="container split">
-          <div className="frame portrait">
-            <Image src="/img/foto-profissional.jpg" alt={`Dr. ${site.advogado}, advogado ${site.oab}`} fill sizes="(max-width: 860px) 100vw, 45vw" />
+      {/* Áreas */}
+      <section className="section alt" id="areas" aria-labelledby="areas-titulo">
+        <div className="container">
+          <div className="sec-head">
+            <span className="eyebrow">Áreas de atuação</span>
+            <h2 id="areas-titulo" data-reveal-words>16 áreas, organizadas por quem procura.</h2>
+            <p data-fade>{home.areas.texto} Clique em uma área para ver os detalhes.</p>
           </div>
-          <div className="stack-lg">
-            <div className="stack-sm">
-              <h2 id="prof-titulo">Dr. Nilton Cesar dos Santos</h2>
-              <p className="muted num" style={{ fontWeight: 600 }}>{site.oab}</p>
-            </div>
-            <div className="prose muted">
-              <p>Natural de Santa Maria Madalena (RJ), formou-se em Direito pela Universidade Federal Fluminense e, no mesmo ano, foi aprovado em concurso para professor substituto da UFF, onde lecionou disciplinas processuais.</p>
-              <p>Foi procurador ou assessor jurídico de Trajano de Moraes, São Pedro da Aldeia, Arraial do Cabo e Armação dos Búzios, e presidente do Rotary Club de Búzios.</p>
-            </div>
+          <AreaCards />
+        </div>
+      </section>
+
+      {/* Diferenciais */}
+      <section className="section" id="diferenciais" aria-labelledby="dif-titulo">
+        <div className="container">
+          <div className="sec-head">
+            <span className="eyebrow">Diferenciais</span>
+            <h2 id="dif-titulo" data-reveal-words>{`${metodologia.titulo}.`}</h2>
+            <p data-fade>{metodologia.texto}</p>
+          </div>
+          <div className="difs">
+            {metodologia.pilares.map((p, i) => (
+              <div className="dif" key={p.t} data-fade><span className="n">0{i + 1}</span><h3>{p.t}</h3><p>{p.d}</p></div>
+            ))}
+          </div>
+          <div className="passo-cta" data-fade>
             <div>
-              <Link className="btn btn-ghost" href="/profissional">Ler a trajetória completa <ArrowRight size={16} aria-hidden /></Link>
+              <h3>Como funciona o atendimento</h3>
+              <p>Do primeiro contato ao acompanhamento do caso, em três etapas.</p>
             </div>
+            <a className="btn gold" href="#contato">Começar pelo primeiro contato <ArrowRight className="arrow" size={16} aria-hidden /></a>
           </div>
+          <ol className="steps" style={{ marginTop: 20 }} aria-label="Etapas do atendimento">
+            {metodologia.etapas.map((e, i) => <li className="step" key={e.t} data-fade><span className="num">0{i + 1}</span><h4>{e.t}</h4><p>{e.d}</p></li>)}
+          </ol>
         </div>
       </section>
 
-      <section className="section section-tint" aria-labelledby="inst-titulo">
+      {/* Escritório */}
+      <section className="section alt" id="escritorio" aria-labelledby="esc-titulo">
         <div className="container">
-          <div className="section-head">
-            <h2 id="inst-titulo">Missão, visão e valores</h2>
-            <p className="lead">Mais de duas décadas de prática, com atendimento próximo e direto.</p>
+          <div className="sec-head">
+            <span className="eyebrow">O escritório</span>
+            <h2 id="esc-titulo" data-reveal-words>{`${institucional.titulo}.`}</h2>
+            <p data-fade>{institucional.lead}</p>
           </div>
           <div className="mv">
-            <div className="mv-col">
-              <h3>Missão</h3>
-              <p>Prestar serviços jurídicos com ética, qualidade e empenho, com advogados e colaboradores qualificados e {site.anosDeAtuacao} de atuação.</p>
-            </div>
-            <div className="mv-col">
-              <h3>Visão</h3>
-              <p>Ser referência entre os escritórios de advocacia e negócios, reconhecido como moderno, inovador, acolhedor e eficiente.</p>
-            </div>
+            <div className="mv-card" data-fade><span className="eyebrow">Missão</span><p>{institucional.missao}</p></div>
+            <div className="mv-card" data-fade><span className="eyebrow">Visão</span><p>{institucional.visao}</p></div>
           </div>
-          <p style={{ marginTop: 48 }}>
-            <Link className="link link-accent" href="/institucional">Conhecer os cinco valores do escritório</Link>
-          </p>
+          <ul className="values" aria-label="Valores" data-fade>
+            {institucional.valores.map((v) => <li key={v.t}><h4>{v.t}</h4><p>{v.d}</p></li>)}
+          </ul>
         </div>
       </section>
 
-      <ContactSection titulo="Fale com o Dr. Nilton" />
+      {/* FAQ */}
+      <section className="section" id="faq" aria-labelledby="faq-titulo">
+        <div className="container">
+          <div className="sec-head center">
+            <span className="eyebrow">Dúvidas</span>
+            <h2 id="faq-titulo" data-reveal-words>{`${home.faq.titulo}.`}</h2>
+            <p data-fade>Reunimos perguntas comuns sobre as áreas de atuação do escritório.</p>
+          </div>
+          <Faq items={faq} />
+          <p className="faq-note">{home.faq.texto}</p>
+        </div>
+      </section>
+
+      <ContactCTA />
     </>
   );
 }

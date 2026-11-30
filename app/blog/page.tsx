@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import PageHero from "@/components/PageHero";
+import PageHead from "@/components/PageHead";
 import { posts } from "@/lib/posts";
 
 export const metadata: Metadata = {
@@ -14,13 +14,13 @@ export const metadata: Metadata = {
 export default function Blog() {
   return (
     <>
-      <PageHero crumbs={[{ href: "/blog", label: "Artigos" }]} titulo="Artigos jurídicos" lead="Textos curtos e informativos sobre direitos do dia a dia." />
+      <PageHead crumbs={[{ href: "/blog", label: "Artigos" }]} titulo="Artigos jurídicos" lead="Textos curtos e informativos sobre direitos do dia a dia." />
       <section className="section">
         <div className="container">
           {posts.length === 0 ? (
-            <p className="lead">Os primeiros artigos serão publicados em breve. Enquanto isso, veja as <Link className="link link-accent" href="/areas-de-atuacao">áreas de atuação</Link>.</p>
+            <p className="lead">Os primeiros artigos serão publicados em breve. Enquanto isso, veja as <Link className="link" href="/areas-de-atuacao">áreas de atuação</Link>.</p>
           ) : (
-            <div className="stack-lg">
+            <div className="stack">
               {posts.map((p) => (
                 <Link key={p.slug} href={`/blog/${p.slug}`} className="post-row">
                   <h3>{p.titulo}</h3>

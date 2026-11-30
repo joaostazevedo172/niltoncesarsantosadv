@@ -3,38 +3,47 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Menu, X, ArrowRight } from "lucide-react";
-import { nav, whatsappLink, ctaPrincipal, site } from "@/lib/site";
+import { X } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa6";
+import { nav, site, cta, whatsappLink } from "@/lib/siteConfig";
+import Monograma from "./Monograma";
 
 export default function Header() {
   const pathname = usePathname();
-  const [solid, setSolid] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
-  const overHero = pathname === "/";
   const menuBtn = useRef<HTMLButtonElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
-  const drawerRef = useRef<HTMLDivElement>(null);
+  const drawer = useRef<HTMLDivElement>(null);
   const wasOpen = useRef(false);
 
   useEffect(() => {
-    const onScroll = () => setSolid(window.scrollY > 24);
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      if (y > 500 && y > last + 4) setHidden(true);
+      else if (y < last - 4 || y < 500) setHidden(false);
+      last = y;
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => setOpen(false), [pathname]);
+
   useEffect(() => {
     document.documentElement.style.overflow = open ? "hidden" : "";
-    // foco entra no menu ao abrir e volta ao botão ao fechar
-    // espera o menu ficar visível (transição de visibility) antes de focar
     if (open) setTimeout(() => closeBtn.current?.focus(), 40);
     else if (wasOpen.current) menuBtn.current?.focus();
     wasOpen.current = open;
     const onKey = (e: KeyboardEvent) => {
+      if (!open) return;
       if (e.key === "Escape") setOpen(false);
-      if (e.key === "Tab" && open && drawerRef.current) {
-        const f = drawerRef.current.querySelectorAll<HTMLElement>("a, button");
+      if (e.key === "Tab" && drawer.current) {
+        const f = drawer.current.querySelectorAll<HTMLElement>("a, button");
         const first = f[0], last = f[f.length - 1];
         if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
@@ -44,47 +53,36 @@ export default function Header() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
+  const active = (href: string) => pathname === href || pathname.startsWith(href + "/");
 
   return (
     <>
-      <header className={`header ${solid || !overHero ? "is-solid" : ""} ${overHero ? "is-dark" : ""}`}>
-        <div className="container header-inner">
-          {/* Logo oficial: troque este bloco por <Image src="/img/logo.png" .../> quando o arquivo chegar */}
-          <Link href="/" className="brand" aria-label={`${site.nome} — página inicial`}>
-            <span className="brand-name">Nilton Cesar dos Santos</span>
-            <span className="brand-sub">Advocacia · {site.oab}</span>
+      <header className={`header ${scrolled ? "scrolled" : ""} ${hidden && !open ? "hide" : ""}`}>
+        <div className="container nav">
+          <Link href="/" className="brand" aria-label={`${site.razaoSocial}, página inicial`}>
+            <Monograma id="hdr" className="mark" />
+            <span className="brand-txt"><b>{site.marca}</b><small>{site.tipoSociedade}</small></span>
           </Link>
-          <nav className="nav" aria-label="Principal">
+          <ul className="nav-links">
             {nav.map((n) => (
-              <Link key={n.href} href={n.href} aria-current={isActive(n.href) ? "page" : undefined}>
-                {n.label}
-              </Link>
+              <li key={n.href}><Link href={n.href} aria-current={active(n.href) ? "page" : undefined} data-magnetic="0.2">{n.label}</Link></li>
             ))}
-            <a className="btn btn-primary" href={whatsappLink()} target="_blank" rel="noopener">
-              {ctaPrincipal}
-            </a>
-          </nav>
-          <button ref={menuBtn} className="menu-btn" aria-label="Abrir menu" aria-expanded={open} aria-controls="drawer" onClick={() => setOpen(true)}>
-            <Menu size={20} aria-hidden />
+          </ul>
+          <a className="btn sm" href={whatsappLink()} target="_blank" rel="noopener noreferrer" data-magnetic="0.25">{cta.principal}</a>
+          <button ref={menuBtn} className="burger" aria-label="Abrir menu" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(true)}>
+            <i /><i /><i />
           </button>
         </div>
       </header>
 
-      <div ref={drawerRef} id="drawer" className={`drawer ${open ? "open" : ""}`} role="dialog" aria-modal="true" aria-label="Menu" inert={!open}>
-        <button ref={closeBtn} className="menu-btn drawer-close" style={{ display: "inline-flex" }} aria-label="Fechar menu" onClick={() => setOpen(false)}>
-          <X size={20} aria-hidden />
-        </button>
-        <Link href="/" className="big">Início</Link>
-        {nav.map((n) => (
-          <Link key={n.href} href={n.href} className="big" aria-current={isActive(n.href) ? "page" : undefined}>
-            {n.label}
-          </Link>
-        ))}
-        <a className="btn btn-primary" style={{ marginTop: 24 }} href={whatsappLink()} target="_blank" rel="noopener">
-          {ctaPrincipal} <ArrowRight size={16} aria-hidden />
-        </a>
-        <p style={{ marginTop: 16, color: "var(--night-gray)", fontSize: 16 }}>WhatsApp {site.whatsapp.exibicao}</p>
+      <div ref={drawer} id="menu" className={`drawer ${open ? "open" : ""}`} role="dialog" aria-modal="true" aria-label="Menu" inert={!open}>
+        <button ref={closeBtn} className="close" aria-label="Fechar menu" onClick={() => setOpen(false)}><X size={20} aria-hidden /></button>
+        <nav aria-label="Menu">
+          <Link href="/">Início</Link>
+          {nav.map((n) => <Link key={n.href} href={n.href} aria-current={active(n.href) ? "page" : undefined}>{n.label}</Link>)}
+        </nav>
+        <a className="btn" href={whatsappLink()} target="_blank" rel="noopener noreferrer"><FaWhatsapp size={18} aria-hidden /> {cta.principal}</a>
+        <p className="note num">WhatsApp {site.whatsapp.exibicao} · {site.oab}</p>
       </div>
     </>
   );
